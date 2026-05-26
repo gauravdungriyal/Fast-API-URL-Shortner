@@ -1,0 +1,23 @@
+# Refactoring Tasks Checklist
+
+- `[x]` 1. Update Dependencies & Configurations
+  - `[x]` Update requirements.txt (remove supabase, add sqlalchemy & psycopg2-binary)
+  - `[x]` Update app/core/config.py (remove SUPABASE_* variables, add DATABASE_URL)
+  - `[x]` Update .env and .env.example
+- `[x]` 2. Establish Database Core
+  - `[x]` Refactor app/core/database.py (initialize SQLAlchemy engine, SessionLocal, Base, and get_db)
+- `[x]` 3. Refactor Database Models
+  - `[x]` Convert app/models/user.py into a SQLAlchemy model mapping to "users"
+  - `[x]` Convert app/models/url.py into a SQLAlchemy model mapping to "urls"
+- `[x]` 4. Refactor Routers
+  - `[x]` Refactor app/routers/auth.py (use SQLAlchemy sessions and queries instead of Supabase)
+  - `[x]` Refactor app/routers/urls.py (use SQLAlchemy sessions and queries instead of Supabase)
+- `[x]` 5. Update Entrypoint and Startup Script
+  - `[x]` Refactor app/main.py (auto-create tables, refactor short code redirect query)
+  - `[x]` Update tests/test_imports.py (remove Supabase checks, verify imports under SQLAlchemy)
+- `[x]` 6. Update Documentation and Setup Guides
+  - `[x]` Rewrite SETUP_GUIDE.md with AWS RDS PostgreSQL provisioning and connections instructions
+  - `[x]` Update README.md to remove Supabase references and introduce SQLAlchemy
+- `[x]` 7. Verification & Testing
+  - `[x]` Run python tests/test_imports.py
+  - `[x]` Verify local execution with SQLite
