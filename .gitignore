@@ -60,3 +60,8 @@ vulture_report.html
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Elastic Beanstalk and Deployment packages
+deployment.zip
+*.zip
+.elasticbeanstalk/
